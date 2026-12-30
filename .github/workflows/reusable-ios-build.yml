@@ -262,7 +262,7 @@ jobs:
           LYPRIO_HMAC_KEY: ${{ secrets.LYPRIO_HMAC_KEY }}
           SENTRY_DSN: ${{ secrets.SENTRY_DSN }}
         run: |
-          ./scripts/build_ios.sh --ipa
+          bash scripts/build_ios.sh --ipa
 
       - name: Upload iOS debug symbols to Sentry
         if: inputs.upload-sentry
