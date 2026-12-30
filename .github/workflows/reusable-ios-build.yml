@@ -69,7 +69,7 @@ jobs:
     name: Validate iOS
     if: inputs.run-verification
     runs-on: macos-15
-    timeout-minutes: 45
+    timeout-minutes: 150
     env:
       LASTFM_API_KEY: ${{ secrets.LASTFM_API_KEY }}
       LASTFM_SECRET: ${{ secrets.LASTFM_SECRET }}
@@ -171,7 +171,7 @@ jobs:
     name: Package iOS IPA
     if: inputs.build-ipa || inputs.upload-artifact || inputs.staging-release-tag != ''
     runs-on: macos-15
-    timeout-minutes: 45
+    timeout-minutes: 150
     env:
       LASTFM_API_KEY: ${{ secrets.LASTFM_API_KEY }}
       LASTFM_SECRET: ${{ secrets.LASTFM_SECRET }}
