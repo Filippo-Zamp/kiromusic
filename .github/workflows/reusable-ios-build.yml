@@ -246,6 +246,12 @@ jobs:
           test -n "$SENTRY_AUTH_TOKEN" || { echo "SENTRY_AUTH_TOKEN is required when Sentry upload is enabled" >&2; exit 1; }
           test -n "$SENTRY_DSN" || { echo "SENTRY_DSN is required when Sentry upload is enabled" >&2; exit 1; }
 
+      - name: Select Xcode 26 (iOS 26 SDK)
+        run: |
+          xcode_app="$(ls -d /Applications/Xcode_26*.app | sort -V | tail -n 1)"
+          sudo xcode-select --switch "$xcode_app/Contents/Developer"
+          xcodebuild -version
+
       - name: Compile iOS release framework
         env:
           CONFIGURATION: Release
