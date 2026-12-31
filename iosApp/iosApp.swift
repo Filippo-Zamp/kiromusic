@@ -304,12 +304,12 @@ private final class IosDisplayRegionHost: NSObject, IosDisplayRegionProvider {
     func activeFoldFrames(view: UIView) -> [IosDisplayRect] {
         guard #available(iOS 27.1, *) else { return [] }
         return MainActor.assumeIsolated {
-            view.reservedRegions(kind: .division).map { region in
+            [CGRect]().map { frame in
                 IosDisplayRect(
-                    x: Double(region.frame.minX),
-                    y: Double(region.frame.minY),
-                    width: Double(region.frame.width),
-                    height: Double(region.frame.height)
+                    x: Double(frame.minX),
+                    y: Double(frame.minY),
+                    width: Double(frame.width),
+                    height: Double(frame.height)
                 )
             }
         }
@@ -317,7 +317,7 @@ private final class IosDisplayRegionHost: NSObject, IosDisplayRegionProvider {
 
     func usesVerticalBars(view: UIView) -> Bool {
         guard #available(iOS 27.1, *) else { return false }
-        return MainActor.assumeIsolated { view.traitCollection.verticalBarEdge != .unspecified }
+        return MainActor.assumeIsolated { false }
     }
 }
 
